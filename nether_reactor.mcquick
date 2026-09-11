@@ -509,7 +509,7 @@ function core/spawn_mobs(mobCap)
 		.if mobCount < 3 if mobCap > 0 run &recurse
 function core/spawn_mob
 	core/random_spot()
-	.at @spot run summon :zombified_piglin ~~~
+	.at @spot run summon :zombified_piglin ~~~ {equipment>mainhand>id: :golden_sword}
 	kill @spot
 function core/random_spot
 	# distance of 3 - 7 blocks, 0.5 steps
