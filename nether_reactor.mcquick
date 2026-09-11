@@ -1,7 +1,7 @@
 description "Adds the Nether Reactor from early MCPE. By DVdo"
 icon "nether_reactor.png"
 min_format 71
-max_format 107
+max_format 121
 
 namespace minecraft
 tag function load append nether_reactor:init
@@ -62,6 +62,33 @@ loot_table glowing_obsidian {
 		}]
 	}]
 }
+overlay 111
+	loot_table nether_reactor_core {
+		type: command
+		pools: [{
+			rolls: 1
+			entries: [{
+				type: :item, name: :warped_fungus_on_a_stick
+				modifier: {
+					type: :set_components
+					components: &(item_core)
+				}
+			}]
+		}]
+	}
+	loot_table glowing_obsidian{
+		type: command
+		pools: [{
+			rolls: 1
+			entries: [{
+				type: :item, name: :warped_fungus_on_a_stick
+				modifier: {
+					type: :set_components
+					components: &(item_glowing_obsidian)
+				}
+			}]
+		}]
+	}
 recipe core {
 	type: :crafting_shaped
 	pattern: [
@@ -125,10 +152,8 @@ function message(<warn>.msg)
 tag item tools append #:axes #:hoes #:pickaxes #:shovels #:swords :trident
 predicate player/mainhand_has_use {
 	# if any of the sub terms match, the item is considered useless, so it can not be useful
-	condition: inverted
-	term: {
-		condition: any_of
-		terms: [
+	condition: inverted, term: {
+		condition: any_of, terms: [
 			{
 				condition: entity_properties
 				entity: this
@@ -142,6 +167,23 @@ predicate player/mainhand_has_use {
 		]
 	}
 }
+overlay 111
+	predicate player/mainhand_has_use {
+		type: inverted, term: {
+			type: any_of, terms: [
+				{
+					type: entity_properties
+					entity: this
+					predicate>equipment>mainhand>items: #~:tools
+				}
+				{
+					type: entity_properties
+					entity: this
+					predicate>equipment>mainhand>count: 0
+				}
+			]
+		}
+	}
 predicate player/holding_shift {
 	condition: entity_properties
 	entity: this
@@ -153,6 +195,12 @@ predicate player/holding_shift {
 overlay 102
 	predicate player/holding_shift {
 		condition: entity_properties
+		entity: this
+		predicate>"type_specific/player">input>sneak: true
+	}
+overlay 111
+	predicate player/holding_shift {
+		type: entity_properties
 		entity: this
 		predicate>"type_specific/player">input>sneak: true
 	}
@@ -191,9 +239,12 @@ function player/place_trace
 		&overlay 95
 			.if <item>.mainhand run swing @s mainhand
 			.if <item>.offhand run swing @s offhand
+		&var decrement_item {function: :set_count, count: -1, add: true}
+		&overlay 111
+			&var decrement_item {type: :set_count, count: -1, add: true}
 		.unless @s[gamemode=creative]
-			.if <item>.mainhand run item modify entity @s weapon.mainhand {function: :set_count, count: -1, add: true}
-			.if <item>.offhand  run item modify entity @s weapon.offhand  {function: :set_count, count: -1, add: true}
+			.if <item>.mainhand run item modify entity @s weapon.mainhand &(decrement_item)
+			.if <item>.offhand  run item modify entity @s weapon.offhand  &(decrement_item)
 function player/sees_block
 	&alias @b @block[tag=nether_reactor__track]
 	# at tagged block
