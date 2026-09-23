@@ -559,6 +559,31 @@ loot_table rewards {
 		]
 	}]
 }
+overlay 111
+	loot_table rewards {
+		type: command
+		pools: [{
+			rolls: 1
+			entries: [
+				{type: :item, name: :red_mushroom, weight: 1}
+				{type: :item, name: :brown_mushroom, weight: 1}
+				{type: :item, name: :cactus, weight: 1}
+				{
+					type: :item, weight: 1
+					name: :quartz
+					modifier: {type: :set_count, count: 4}
+				}
+				{type: :item, name: :sugar_cane, weight: 1}
+				{
+					type: :item, weight: 1
+					name: :glowstone_dust
+					modifier: {type: :set_count, count: 3}
+				}
+				{type: :item, name: :pumpkin_seeds, weight: 1}
+				{type: :item, name: :melon_seeds, weight: 1}
+			]
+		}]
+	}
 
 
 # as pigman in main spire room during reaction
