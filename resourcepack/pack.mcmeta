@@ -2,8 +2,8 @@
 	"pack": {
 		"pack_format": 55,
 		"min_format": 55,
-		"max_format": 97,
-		"supported_formats": [55, 97],
+		"max_format": 104,
+		"supported_formats": [55, 104],
 		"description": "Textures for the Nether Reactor datapack. By DVdo"
 	}
 }

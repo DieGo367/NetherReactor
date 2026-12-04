@@ -1,7 +1,7 @@
 description "Adds the Nether Reactor from early MCPE. By DVdo"
 icon "nether_reactor.png"
 min_format 71
-max_format 121
+max_format 129
 
 namespace minecraft
 tag function load append nether_reactor:init
